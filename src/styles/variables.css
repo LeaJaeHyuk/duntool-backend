@@ -1,0 +1,156 @@
+/**
+ * DunTool 디자인 토큰
+ * - :root CSS 변수 (기존 CSS Modules 및 인라인 스타일에서 참조)
+ * - @theme Tailwind v4 테마 확장 (Tailwind 유틸리티 클래스로 사용)
+ * - shadcn/ui 호환 변수
+ */
+
+/* ===== Tailwind v4 테마 확장 ===== */
+@theme {
+  --color-bg-primary: #0F0F1A;
+  --color-bg-secondary: #1A1B2F;
+  --color-bg-tertiary: #252640;
+  --color-bg-elevated: #2E2F4A;
+
+  --color-accent-gold: #FFB800;
+  --color-accent-gold-light: #FFD54F;
+
+  --color-accent-blue: #4FA8FF;
+  --color-accent-blue-light: #82C4FF;
+  --color-accent-green: #4ADE80;
+  --color-accent-red: #FF6B6B;
+  --color-accent-orange: #FF8A3D;
+  --color-accent-purple: #B388FF;
+
+  --color-text-primary: #EAEAF0;
+  --color-text-secondary: #9CA3AF;
+  --color-text-muted: #6B7280;
+
+  --color-border-default: #2D2E45;
+  --color-border-hover: #3D3E5C;
+  --color-border-active: #FFB800;
+
+  --color-nav-bg: #0A0A14;
+  --color-card-bg: #1A1B2F;
+
+  --color-rarity-common: #FFFFFF;
+  --color-rarity-uncommon: #68D5ED;
+  --color-rarity-rare: #B36BFF;
+  --color-rarity-unique: #FF00FF;
+  --color-rarity-epic: #FFB400;
+  --color-rarity-chronicle: #FF6666;
+  --color-rarity-legendary: #FF7800;
+  --color-rarity-mythic: #FF00AA;
+  --color-rarity-taechu: #5AFF62;
+
+  --font-family-body: 'DNFBitBit', system-ui, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+}
+
+/* ===== :root CSS 변수 (CSS Modules / 인라인 참조용) ===== */
+:root {
+  /* 배경 */
+  --color-bg-primary: #0F0F1A;
+  --color-bg-secondary: #1A1B2F;
+  --color-bg-tertiary: #252640;
+  --color-bg-elevated: #2E2F4A;
+
+  /* 브랜드/액센트 */
+  --color-accent-gold: #FFB800;
+  --color-accent-gold-light: #FFD54F;
+  --color-accent-gold-dim: rgba(255, 184, 0, 0.2);
+
+  /* 기능 색상 */
+  --color-accent-blue: #4FA8FF;
+  --color-accent-blue-light: #82C4FF;
+  --color-accent-green: #4ADE80;
+  --color-accent-red: #FF6B6B;
+  --color-accent-orange: #FF8A3D;
+  --color-accent-purple: #B388FF;
+
+  /* 텍스트 */
+  --color-text-primary: #EAEAF0;
+  --color-text-secondary: #9CA3AF;
+  --color-text-muted: #6B7280;
+  --color-text-inverse: #0F0F1A;
+
+  /* 테두리 */
+  --color-border-default: #2D2E45;
+  --color-border-hover: #3D3E5C;
+  --color-border-gold: rgba(255, 184, 0, 0.25);
+  --color-border-active: #FFB800;
+
+  /* 네비게이션 */
+  --color-nav-bg: #0A0A14;
+  --color-nav-border: rgba(255, 184, 0, 0.38);
+
+  /* 카드 */
+  --color-card-bg: #1A1B2F;
+  --color-card-hover: #252640;
+  --color-card-border: #2D2E45;
+
+  /* 던파 등급 색상 */
+  --color-rarity-common: #FFFFFF;
+  --color-rarity-uncommon: #68D5ED;
+  --color-rarity-rare: #B36BFF;
+  --color-rarity-unique: #FF00FF;
+  --color-rarity-epic: #FFB400;
+  --color-rarity-chronicle: #FF6666;
+  --color-rarity-legendary: #FF7800;
+  --color-rarity-mythic: #FF00AA;
+  --color-rarity-taechu: #5AFF62;
+
+  /* 그림자 */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-gold: 0 0 12px rgba(255, 184, 0, 0.2);
+
+  /* 라운딩 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* 폰트 */
+  --font-body: 'DNFBitBit', system-ui, sans-serif;
+  --font-retro: 'DNFBitBit', monospace;
+  --font-mono: 'DNFBitBit', monospace;
+
+  /* 레이아웃 */
+  --layout-max-width: 960px;
+  --layout-ad-width: 160px;
+  --layout-nav-height: 48px;
+  --layout-gap: 16px;
+
+  /* 트랜지션 */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 350ms ease;
+
+  /* ===== shadcn/ui 호환 변수 (HSL 형식) ===== */
+  --background: 240 15% 8%;
+  --foreground: 240 10% 92%;
+  --card: 237 28% 14%;
+  --card-foreground: 240 10% 92%;
+  --popover: 237 28% 18%;
+  --popover-foreground: 240 10% 92%;
+  --primary: 43 100% 50%;
+  --primary-foreground: 240 15% 8%;
+  --secondary: 237 25% 22%;
+  --secondary-foreground: 240 10% 92%;
+  --muted: 237 25% 22%;
+  --muted-foreground: 220 9% 46%;
+  --accent: 237 25% 26%;
+  --accent-foreground: 240 10% 92%;
+  --destructive: 0 72% 71%;
+  --destructive-foreground: 240 15% 8%;
+  --border: 237 22% 22%;
+  --input: 237 22% 22%;
+  --ring: 43 100% 50%;
+  --radius: 0.5rem;
+}

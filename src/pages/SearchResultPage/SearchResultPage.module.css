@@ -1,0 +1,222 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px 0;
+}
+
+/* ===== 레이드 클리어 카드 ===== */
+.raidCardsGrid {
+  display: flex;
+  gap: 12px;
+  padding: 16px 20px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.raidCard {
+  flex: 1 1 0;
+  min-width: 160px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-default);
+}
+
+.raidCardImageWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.raidCardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.raidCardImageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.raidCardName {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.125rem;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.raidCardStats {
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 8px;
+}
+
+.raidStat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.raidStatLabelNormal {
+  font-size: 0.75rem;
+  color: var(--color-accent-green);
+}
+
+.raidStatLabelHard {
+  font-size: 0.75rem;
+  color: var(--color-accent-red);
+}
+
+.raidStatValue {
+  font-size: 1.5rem;
+  color: var(--color-text-primary);
+  line-height: 1;
+}
+
+/* ===== 캐릭터 카드 ===== */
+.characterGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.characterCard {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-card-border);
+  background: var(--color-card-bg);
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+  text-align: left;
+}
+
+.characterCard:hover {
+  border-color: var(--color-accent-gold);
+  box-shadow: var(--shadow-gold);
+}
+
+.characterCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.characterCardBody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 12px 8px;
+  flex: 1;
+  background: var(--color-bg-tertiary);
+}
+
+.characterCardImageWrap {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.characterCardImage {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.characterCardName {
+  font-size: 0.9375rem;
+  color: var(--color-text-primary);
+  margin-top: 4px;
+  text-align: center;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.characterCardFame {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 0.8125rem;
+  color: var(--color-accent-gold);
+}
+
+.fameIcon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.characterCardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--color-border-default);
+  background: var(--color-bg-secondary);
+  font-size: 0.875rem;
+  color: var(--color-text-primary);
+}
+
+.combatIcon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 1023px) {
+  .characterGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding: 16px 0;
+    gap: 16px;
+  }
+
+  .raidCardsGrid {
+    padding: 12px 16px;
+    gap: 8px;
+  }
+
+  .raidCard {
+    min-width: 140px;
+  }
+
+  .raidStatValue {
+    font-size: 1.25rem;
+  }
+
+  .characterGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}

@@ -1,0 +1,31 @@
+.root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: var(--layout-gap);
+  padding: var(--layout-gap);
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.main {
+  flex: 1;
+  max-width: var(--layout-max-width);
+  width: 100%;
+  min-width: 0;
+}
+
+/* 모바일: 패딩 축소 */
+@media (max-width: 767px) {
+  .body {
+    padding: 12px;
+    gap: 0;
+  }
+}

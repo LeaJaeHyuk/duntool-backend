@@ -1,0 +1,38 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-nav-bg);
+  border-bottom: 2px solid var(--color-nav-border);
+  height: var(--layout-nav-height);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 16px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.logoIcon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.logoText {
+  font-family: var(--font-retro);
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--color-accent-gold);
+  letter-spacing: 1px;
+}

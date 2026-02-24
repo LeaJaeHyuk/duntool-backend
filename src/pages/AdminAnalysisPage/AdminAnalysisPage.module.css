@@ -1,0 +1,743 @@
+/* ===== 컨테이너 ===== */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ===== 헤더 바 ===== */
+.headerBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.headerTitle {
+  font-size: 1.25rem;
+  color: var(--color-text-primary);
+}
+
+/* ===== 3단 레이아웃 ===== */
+.triLayout {
+  display: grid;
+  grid-template-columns: 380px 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ===== 패널 ===== */
+.panel {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panelLabel {
+  font-size: 0.9375rem;
+  color: var(--color-text-primary);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+/* ===== 검색 바 ===== */
+.searchRow {
+  display: flex;
+  gap: 8px;
+}
+
+.searchInput {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 0.875rem;
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.searchInput:focus {
+  border-color: var(--color-accent-gold);
+}
+
+/* ===== 필터 토글 ===== */
+.filterToggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  transition: color var(--transition-fast);
+}
+
+.filterToggle:hover {
+  color: var(--color-text-primary);
+}
+
+/* ===== 필터 그리드 ===== */
+.filterGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.filterField {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.filterLabel {
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+}
+
+.filterInput {
+  padding: 6px 10px;
+  font-size: 0.8125rem;
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.filterInput:focus {
+  border-color: var(--color-accent-gold);
+}
+
+/* ===== 검색 결과 목록 ===== */
+.itemList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 640px;
+  overflow-y: auto;
+}
+
+.itemRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-tertiary);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.itemRow:hover {
+  border-color: var(--color-accent-gold);
+  background: var(--color-bg-elevated);
+}
+
+.itemInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.itemName {
+  font-size: 0.875rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemMeta {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.itemBadge {
+  font-size: 0.6875rem;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-gold-dim, rgba(255, 184, 0, 0.2));
+  color: var(--color-accent-gold);
+  white-space: nowrap;
+}
+
+/* ===== 카테고리 탭 필터 ===== */
+.categoryTabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.categoryTab {
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.categoryTab:hover {
+  color: var(--color-text-primary);
+}
+
+.categoryTabActive {
+  color: var(--color-accent-gold);
+  border-color: var(--color-accent-gold);
+  background: rgba(255, 184, 0, 0.1);
+}
+
+/* ===== 등록된 기준 목록 ===== */
+.standardList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 640px;
+  overflow-y: auto;
+}
+
+.standardGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.standardGroupHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--color-bg-secondary);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.standardGroupLabel {
+  font-size: 0.75rem;
+  color: var(--color-accent-gold);
+  letter-spacing: 0.03em;
+}
+
+.standardGroupCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  font-size: 0.625rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 184, 0, 0.12);
+  color: var(--color-accent-gold);
+}
+
+.standardRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-tertiary);
+}
+
+.standardInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.standardName {
+  font-size: 0.875rem;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.standardMeta {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.standardBadge {
+  font-size: 0.6875rem;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-primary);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.emptyState {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  text-align: center;
+  padding: 40px 0;
+}
+
+/* ===== 아이템 썸네일 ===== */
+.itemThumb {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-primary);
+}
+
+/* ===== 아이템 상세 다이얼로그 ===== */
+.detailLoading {
+  display: flex;
+  justify-content: center;
+  padding: 32px 0;
+  color: var(--color-text-muted);
+}
+
+.detailBody {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.detailTop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.detailImage {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-primary);
+}
+
+.detailInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.detailName {
+  font-size: 0.9375rem;
+}
+
+.detailMeta {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.detailExplain {
+  padding: 10px 12px;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+}
+
+.detailExplainText {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+.detailSectionTitle {
+  font-size: 0.8125rem;
+  color: var(--color-accent-gold);
+  margin-bottom: 8px;
+}
+
+.detailItemStatus {
+  display: flex;
+  flex-direction: column;
+}
+
+.detailItemStatusList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+}
+
+.detailItemStatusRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+}
+
+.detailItemStatusName {
+  color: var(--color-text-secondary);
+}
+
+.detailItemStatusValue {
+  color: var(--color-accent-green);
+}
+
+.detailEnchant {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.detailEnchantGroup {
+  padding: 10px 12px;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+}
+
+.detailEnchantUpgrade {
+  font-size: 0.75rem;
+  color: var(--color-accent-gold);
+  margin-bottom: 6px;
+}
+
+.detailEnchantList {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.detailEnchantStat {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.detailSlots {
+  display: flex;
+  flex-direction: column;
+}
+
+.detailSlotList {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.detailSlotTag {
+  font-size: 0.6875rem;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border-default);
+  color: var(--color-text-secondary);
+}
+
+/* ===== 배치 대기열 패널 ===== */
+.batchPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-accent-gold);
+  border-radius: var(--radius-md);
+  position: sticky;
+  top: 72px; /* AdminLayout 헤더(48px) + 여백 */
+}
+
+.batchHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.batchTitle {
+  font-size: 0.875rem;
+  color: var(--color-accent-gold);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.batchCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  font-size: 0.6875rem;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-gold);
+  color: var(--color-bg-primary);
+}
+
+.batchClearBtn {
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast);
+}
+
+.batchClearBtn:hover {
+  color: var(--color-accent-red);
+}
+
+.batchConfig {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.batchConfigField {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.formLabel {
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+}
+
+.formInput {
+  padding: 8px 10px;
+  font-size: 0.8125rem;
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.formInput:focus {
+  border-color: var(--color-accent-gold);
+}
+
+.batchList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.batchItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-tertiary);
+}
+
+.batchItemInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.batchItemFields {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.obtainRow {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.batchSelect {
+  padding: 3px 8px;
+  font-size: 0.6875rem;
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  outline: none;
+  flex: 1;
+  min-width: 0;
+}
+
+.batchSelect:focus {
+  border-color: var(--color-accent-gold);
+}
+
+.batchEnchantBadge {
+  font-size: 0.625rem;
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+  background: rgba(74, 222, 128, 0.15);
+  color: var(--color-accent-green);
+  white-space: nowrap;
+}
+
+.batchRemoveBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border: none;
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast);
+}
+
+.batchRemoveBtn:hover {
+  color: var(--color-accent-red);
+}
+
+.batchResult {
+  padding: 10px 12px;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+}
+
+.batchResultText {
+  font-size: 0.8125rem;
+}
+
+.batchFailedText {
+  font-size: 0.75rem;
+  color: var(--color-accent-red);
+  margin-top: 4px;
+}
+
+/* ===== 옵션 기반 수동 등록 폼 ===== */
+.manualForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+}
+
+.manualFormTitle {
+  font-size: 0.75rem;
+  color: var(--color-accent-gold);
+}
+
+.optionRows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.optionRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.optionInput {
+  flex: 1;
+  padding: 5px 8px;
+  font-size: 0.75rem;
+  color: var(--color-text-primary);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color var(--transition-fast);
+  min-width: 0;
+}
+
+.optionInput:focus {
+  border-color: var(--color-accent-gold);
+}
+
+.addOptionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 8px;
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+  background: none;
+  border: 1px dashed var(--color-border-default);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.addOptionBtn:hover {
+  color: var(--color-accent-gold);
+  border-color: var(--color-accent-gold);
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 1199px) {
+  .triLayout {
+    grid-template-columns: 320px 1fr;
+  }
+
+  /* 기준 목록 하단 전체 너비 */
+  .triLayout > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .filterGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .triLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .triLayout > :last-child {
+    grid-column: auto;
+  }
+
+  .batchPanel {
+    position: static;
+  }
+
+  .itemList,
+  .standardList {
+    max-height: 360px;
+  }
+
+  .batchList {
+    max-height: 240px;
+  }
+
+  .batchConfig {
+    flex-direction: column;
+  }
+
+  .filterGrid {
+    grid-template-columns: 1fr;
+  }
+}

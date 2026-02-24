@@ -1,0 +1,226 @@
+/* ===== 컨테이너: 화면 전체 높이에서 네비 빼고 정중앙 ===== */
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - var(--layout-nav-height));
+  padding: 24px 16px;
+}
+
+.centerContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+  max-width: 540px;
+  /* 살짝 위로 올려서 시각적 중앙 */
+  margin-top: -40px;
+}
+
+/* ===== 로고 영역 ===== */
+.logoArea {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.logoImage {
+  width: 430px;
+  height: auto;
+  filter: drop-shadow(0 4px 12px rgba(255, 184, 0, 0.15));
+}
+
+.logoSubtitle {
+  font-family: var(--font-retro);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  letter-spacing: 6px;
+  text-transform: uppercase;
+}
+
+/* ===== 검색 영역 ===== */
+.searchArea {
+  width: 100%;
+}
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  background-color: var(--color-bg-secondary);
+  border: 1.5px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+  height: 48px;
+}
+
+.searchBar:focus-within {
+  border-color: var(--color-accent-gold);
+  box-shadow: 0 0 0 3px rgba(255, 184, 0, 0.1), var(--shadow-gold);
+}
+
+/* 셀렉트 래퍼 (커스텀 화살표) */
+.selectWrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.searchSelect {
+  padding: 0 32px 0 14px;
+  height: 48px;
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  cursor: pointer;
+  appearance: none;
+  min-width: 88px;
+  border: none;
+  outline: none;
+  text-align: center;
+}
+
+.searchSelect option {
+  background-color: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  padding: 8px;
+}
+
+.searchSelect optgroup {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.selectArrow {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.625rem;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+/* 구분선 */
+.inputDivider {
+  width: 1px;
+  height: 24px;
+  background-color: var(--color-border-default);
+  flex-shrink: 0;
+}
+
+.searchInput {
+  flex: 1;
+  padding: 0 14px;
+  height: 48px;
+  font-size: 0.9375rem;
+  color: var(--color-text-primary);
+  background: transparent;
+}
+
+.searchInput::placeholder {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.searchButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+}
+
+.searchButton:hover {
+  color: var(--color-accent-gold);
+  background-color: var(--color-bg-tertiary);
+}
+
+/* ===== 공지사항 영역 ===== */
+.noticeSection {
+  width: 100%;
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+}
+
+.noticeTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.noticeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-accent-gold);
+  flex-shrink: 0;
+}
+
+.noticeList {
+  min-height: 60px;
+}
+
+.noticePlaceholder {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  text-align: center;
+  padding: 16px 0;
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 767px) {
+  .container {
+    padding: 24px 12px;
+  }
+
+  .centerContent {
+    gap: 24px;
+    margin-top: -20px;
+  }
+
+  .logoImage {
+    width: 140px;
+  }
+
+  .searchBar {
+    height: 44px;
+  }
+
+  .searchSelect {
+    height: 44px;
+    min-width: 76px;
+    font-size: 0.75rem;
+    padding: 0 28px 0 10px;
+  }
+
+  .searchInput {
+    height: 44px;
+    font-size: 0.875rem;
+    padding: 0 10px;
+  }
+
+  .searchButton {
+    width: 44px;
+    height: 44px;
+  }
+}

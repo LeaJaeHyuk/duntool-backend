@@ -1,0 +1,268 @@
+/* ===== 컨테이너 ===== */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ===== 헤더 ===== */
+.headerBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.headerTitle {
+  font-size: 1.25rem;
+  color: var(--color-text-primary);
+}
+
+/* ===== 등록 폼 ===== */
+.formCard {
+  padding: 20px;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.formTitle {
+  font-size: 0.875rem;
+  color: var(--color-accent-gold);
+}
+
+.formRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.formLabel {
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+}
+
+.formInput {
+  padding: 8px 12px;
+  font-size: 0.8125rem;
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.formInput:focus {
+  border-color: var(--color-accent-gold);
+}
+
+.formInputSm {
+  composes: formInput;
+  width: 80px;
+}
+
+.formInputMd {
+  composes: formInput;
+  width: 200px;
+}
+
+.formInputLg {
+  composes: formInput;
+  flex: 1;
+  min-width: 0;
+}
+
+.formActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.formError {
+  font-size: 0.75rem;
+  color: var(--color-accent-red);
+}
+
+.formSuccess {
+  font-size: 0.75rem;
+  color: var(--color-accent-green);
+}
+
+/* ===== 테이블 ===== */
+.tableCard {
+  padding: 20px;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tableTitle {
+  font-size: 0.875rem;
+  color: var(--color-accent-gold);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tierCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  font-size: 0.6875rem;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-gold);
+  color: var(--color-bg-primary);
+}
+
+.slotGroupBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 0.625rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border-default);
+  letter-spacing: 0.04em;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 0.8125rem;
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.table th {
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.table td {
+  color: var(--color-text-primary);
+}
+
+.tierBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 8px;
+  font-size: 0.75rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 184, 0, 0.12);
+  color: var(--color-accent-gold);
+  border: 1px solid rgba(255, 184, 0, 0.25);
+}
+
+.tierName {
+  color: var(--color-text-primary);
+}
+
+.tierDesc {
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+}
+
+.tierDate {
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+}
+
+.actionBtns {
+  display: flex;
+  gap: 6px;
+}
+
+.actionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--color-border-default);
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.actionBtn:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-border-hover);
+  background: var(--color-bg-tertiary);
+}
+
+.actionBtnDanger:hover {
+  color: var(--color-accent-red);
+  border-color: rgba(255, 107, 107, 0.3);
+  background: rgba(255, 107, 107, 0.08);
+}
+
+.emptyRow {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  padding: 40px 0;
+}
+
+/* ===== 인라인 수정 ===== */
+.editInput {
+  padding: 4px 8px;
+  font-size: 0.8125rem;
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-accent-gold);
+  border-radius: var(--radius-sm);
+  outline: none;
+  width: 100%;
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 767px) {
+  .formRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .formInputSm,
+  .formInputMd {
+    width: 100%;
+  }
+
+  .table th,
+  .table td {
+    padding: 8px 10px;
+    font-size: 0.75rem;
+  }
+
+  .tierDesc {
+    display: none;
+  }
+}

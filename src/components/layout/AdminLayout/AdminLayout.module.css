@@ -1,0 +1,232 @@
+.root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-primary);
+}
+
+/* ===== 인증 화면 ===== */
+.authScreen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 120px 20px;
+  flex: 1;
+}
+
+.authTitle {
+  font-size: 1.25rem;
+  color: var(--color-text-primary);
+}
+
+.authForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.authInput {
+  padding: 10px 14px;
+  font-size: 0.875rem;
+  color: var(--color-text-primary);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.authInput:focus {
+  border-color: var(--color-accent-gold);
+}
+
+.authError {
+  font-size: 0.8125rem;
+  color: var(--color-accent-red);
+  text-align: center;
+}
+
+/* ===== 헤더 ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  border-bottom: 1px solid var(--color-border-default);
+  background: rgba(26, 27, 47, 0.95);
+  backdrop-filter: blur(8px);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: opacity var(--transition-fast);
+}
+
+.brand:hover {
+  opacity: 0.8;
+}
+
+.brandIcon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.brandText {
+  font-size: 1rem;
+  letter-spacing: 0.025em;
+}
+
+.brandDun {
+  color: var(--color-accent-gold);
+}
+
+.brandTool {
+  color: var(--color-text-primary);
+}
+
+.adminBadge {
+  font-size: 0.625rem;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 184, 0, 0.15);
+  color: var(--color-accent-gold);
+  border: 1px solid rgba(255, 184, 0, 0.3);
+  letter-spacing: 0.1em;
+}
+
+.logoutBtn {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.logoutBtn:hover {
+  color: var(--color-accent-red);
+  background: rgba(255, 107, 107, 0.1);
+}
+
+/* ===== 본문 (사이드바 + 메인) ===== */
+.body {
+  display: flex;
+  flex: 1;
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ===== 사이드바 ===== */
+.sidebar {
+  width: 200px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--color-border-default);
+  padding: 16px 0;
+  position: sticky;
+  top: 48px;
+  height: calc(100vh - 48px);
+  overflow-y: auto;
+}
+
+.sidebarNav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 8px;
+}
+
+.sidebarLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.sidebarLink:hover {
+  color: var(--color-text-primary);
+  background: var(--color-bg-tertiary);
+}
+
+.sidebarLinkActive {
+  color: var(--color-accent-gold);
+  background: rgba(255, 184, 0, 0.08);
+}
+
+.sidebarLinkActive:hover {
+  color: var(--color-accent-gold);
+  background: rgba(255, 184, 0, 0.12);
+}
+
+/* ===== 메인 콘텐츠 ===== */
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 24px;
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 767px) {
+  .nav {
+    padding: 0 16px;
+  }
+
+  .body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border-default);
+    padding: 8px 0;
+  }
+
+  .sidebarNav {
+    flex-direction: row;
+    gap: 4px;
+    padding: 0 12px;
+    overflow-x: auto;
+  }
+
+  .sidebarLink {
+    white-space: nowrap;
+    padding: 8px 12px;
+    font-size: 0.75rem;
+  }
+
+  .main {
+    padding: 16px;
+  }
+}

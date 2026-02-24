@@ -1,0 +1,34 @@
+/* 광고 슬롯: 현재 숨김 처리 (추후 광고 연동 시 활성화) */
+.adSlot {
+  display: none;
+  width: var(--layout-ad-width);
+  min-height: 600px;
+  flex-shrink: 0;
+}
+
+.adPlaceholder {
+  position: sticky;
+  top: calc(var(--layout-nav-height) + 16px);
+  width: 100%;
+  min-height: 600px;
+  background-color: var(--color-bg-secondary);
+  border: 1px dashed var(--color-border-default);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.adLabel {
+  font-family: var(--font-retro);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  letter-spacing: 2px;
+}
+
+/* 광고 슬롯 활성화 시 아래 주석 해제 */
+/* @media (min-width: 1200px) {
+  .adSlot {
+    display: block;
+  }
+} */
